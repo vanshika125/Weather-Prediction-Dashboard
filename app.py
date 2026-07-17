@@ -45,12 +45,8 @@ def configure_page() -> None:
 
 
 def inject_custom_css() -> None:
-    """Add custom CSS for a modern weather dashboard look.
+    """Add custom CSS for a modern weather dashboard look."""
 
-    Returns:
-        None
-    """
-    # Custom CSS improves spacing, rounded cards, shadows, and soft colors.
     st.markdown(
         """
         <style>
@@ -76,7 +72,11 @@ def inject_custom_css() -> None:
             }
 
             section[data-testid="stSidebar"] {
-                background: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%);
+                background: linear-gradient(
+                    180deg,
+                    var(--primary) 0%,
+                    var(--secondary) 100%
+                );
                 border-right: 1px solid rgba(255, 255, 255, 0.25);
             }
 
@@ -107,8 +107,15 @@ def inject_custom_css() -> None:
                 font-weight: 800;
             }
 
+            /* HERO SECTION */
+
             .hero-card {
-                background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 56%, var(--accent) 100%);
+                background: linear-gradient(
+                    135deg,
+                    var(--primary) 0%,
+                    var(--secondary) 56%,
+                    var(--accent) 100%
+                );
                 border: 1px solid rgba(255, 255, 255, 0.45);
                 border-radius: 28px;
                 padding: clamp(28px, 5vw, 48px);
@@ -131,6 +138,8 @@ def inject_custom_css() -> None:
                 max-width: 780px;
             }
 
+            /* CUSTOM CARDS */
+
             .custom-card {
                 background: var(--card);
                 border: 1px solid var(--border);
@@ -140,6 +149,7 @@ def inject_custom_css() -> None:
                 height: 100%;
                 transition: transform 0.2s ease, box-shadow 0.2s ease;
                 margin-bottom: 16px;
+                color: #1E293B;
             }
 
             .custom-card:hover {
@@ -154,9 +164,15 @@ def inject_custom_css() -> None:
                 margin-bottom: 8px;
             }
 
+            /* TECHNOLOGY BADGES */
+
             .badge {
                 display: inline-block;
-                background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+                background: linear-gradient(
+                    135deg,
+                    #E3F2FD 0%,
+                    #BBDEFB 100%
+                );
                 color: #0D47A1;
                 border: 1px solid var(--accent);
                 border-radius: 999px;
@@ -166,8 +182,14 @@ def inject_custom_css() -> None:
                 font-size: 0.92rem;
             }
 
+            /* PREDICTION RESULT CARD */
+
             .prediction-card {
-                background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+                background: linear-gradient(
+                    135deg,
+                    var(--primary) 0%,
+                    var(--secondary) 100%
+                );
                 color: #ffffff;
                 border-radius: 26px;
                 padding: 30px;
@@ -177,38 +199,38 @@ def inject_custom_css() -> None:
             }
 
             .prediction-title {
+                color: #ffffff;
                 font-size: 1.1rem;
                 font-weight: 700;
                 margin-bottom: 8px;
             }
 
             .prediction-value {
+                color: #ffffff;
                 font-size: clamp(2rem, 6vw, 3.3rem);
                 font-weight: 800;
                 margin: 0;
             }
 
+            /* SOFT SECTION */
+
             .soft-section {
-                background: rgba(255, 255, 255, 0.75);
+                background: rgba(255, 255, 255, 0.90);
                 border: 1px solid var(--border);
                 border-radius: 22px;
                 padding: 22px;
                 box-shadow: 0 12px 28px rgba(25, 118, 210, 0.08);
                 margin-bottom: 20px;
+                color: #1E293B;
             }
 
-            .footer {
-                text-align: center;
-                color: var(--muted);
-                padding: 18px 0 6px 0;
-                font-weight: 600;
-            }
+            /* METRIC CARDS */
 
             div[data-testid="stMetric"] {
-                background: var(--card);
-                border: 1px solid var(--border);
-                border-radius: 18px;
-                padding: 18px;
+                background-color: #ffffff !important;
+                border: 1px solid #90CAF9 !important;
+                border-radius: 18px !important;
+                padding: 18px !important;
                 box-shadow: 0 12px 28px rgba(25, 118, 210, 0.09);
                 transition: transform 0.2s ease, box-shadow 0.2s ease;
             }
@@ -218,9 +240,41 @@ def inject_custom_css() -> None:
                 box-shadow: 0 18px 34px rgba(25, 118, 210, 0.16);
             }
 
+            /* Fix metric label visibility */
+
+            [data-testid="stMetricLabel"],
+            [data-testid="stMetricLabel"] p,
+            [data-testid="stMetricLabel"] div {
+                color: #1E3A5F !important;
+                font-weight: 600 !important;
+                opacity: 1 !important;
+            }
+
+            /* Fix metric value visibility */
+
+            [data-testid="stMetricValue"],
+            [data-testid="stMetricValue"] div {
+                color: #1565C0 !important;
+                font-weight: 800 !important;
+                opacity: 1 !important;
+            }
+
+            /* Fix metric delta visibility */
+
+            [data-testid="stMetricDelta"] {
+                color: #1976D2 !important;
+                opacity: 1 !important;
+            }
+
+            /* BUTTONS */
+
             .stButton > button {
-                background: linear-gradient(135deg, var(--primary), var(--secondary));
-                color: #ffffff;
+                background: linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+                color: #ffffff !important;
                 border: none;
                 border-radius: 999px;
                 padding: 0.7rem 1.4rem;
@@ -230,10 +284,12 @@ def inject_custom_css() -> None:
             }
 
             .stButton > button:hover {
-                color: #ffffff;
+                color: #ffffff !important;
                 transform: translateY(-2px);
                 box-shadow: 0 16px 28px rgba(25, 118, 210, 0.30);
             }
+
+            /* DATAFRAME */
 
             div[data-testid="stDataFrame"] {
                 border: 1px solid var(--border);
@@ -242,12 +298,25 @@ def inject_custom_css() -> None:
                 box-shadow: 0 10px 24px rgba(25, 118, 210, 0.08);
             }
 
+            /* STREAMLIT CONTAINERS */
+
             div[data-testid="stVerticalBlockBorderWrapper"] {
                 border-color: var(--border);
                 border-radius: 22px;
                 box-shadow: 0 12px 30px rgba(25, 118, 210, 0.08);
                 background: rgba(255, 255, 255, 0.88);
             }
+
+            /* FOOTER */
+
+            .footer {
+                text-align: center;
+                color: #475569;
+                padding: 18px 0 6px 0;
+                font-weight: 600;
+            }
+
+            /* RESPONSIVE DESIGN */
 
             @media (max-width: 768px) {
                 .hero-card {
@@ -257,12 +326,16 @@ def inject_custom_css() -> None:
                 .custom-card {
                     padding: 18px;
                 }
+
+                div[data-testid="stMetric"] {
+                    margin-bottom: 10px;
+                }
             }
+
         </style>
         """,
         unsafe_allow_html=True,
     )
-
 
 def create_sidebar() -> str:
     """Create the sidebar navigation menu.
